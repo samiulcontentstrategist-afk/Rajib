@@ -1,0 +1,1942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Mohammad Rajib — Video Editor & Motion Designer</title>
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & PREMIUM TRUE BLUE INNER GLOW PALETTE
+       ========================================================================== */
+    :root {
+      --bg-base: #03060e;
+      --bg-surface: #080f21;
+      --bg-surface-elevated: #0d1834;
+      --true-blue: #1d63ff;
+      --true-blue-bright: #3b82f6;
+      --ice-blue: #60a5fa;
+      --cyan-glow: #38bdf8;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border-subtle: rgba(59, 130, 246, 0.24);
+      --border-strong: rgba(59, 130, 246, 0.52);
+      --inner-glow: inset 0 0 24px rgba(29, 99, 255, 0.16), inset 0 1px 0 rgba(147, 197, 253, 0.2);
+      --inner-glow-strong: inset 0 0 30px rgba(29, 99, 255, 0.3), inset 0 1px 0 rgba(191, 219, 254, 0.35);
+      --outer-glow: 0 14px 38px -10px rgba(29, 99, 255, 0.38);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 16% 6%, rgba(29, 99, 255, 0.18), transparent 38%),
+        radial-gradient(circle at 84% 24%, rgba(56, 189, 248, 0.1), transparent 36%),
+        radial-gradient(circle at 50% 88%, rgba(29, 99, 255, 0.14), transparent 46%),
+        var(--bg-base);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* ==========================================================================
+       2. ULTRA-SMOOTH INTERACTIVE CUSTOM CURSOR (DESKTOP POINTER DEVICES)
+       ========================================================================== */
+    @media (pointer: fine) {
+      body, a, button, input, select, textarea, .video-card, .service-card, .contact-item {
+        cursor: none !important;
+      }
+    }
+
+    .cursor-dot,
+    .cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      border-radius: 50%;
+      will-change: transform, opacity;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .cursor-dot.visible,
+    .cursor-ring.visible {
+      opacity: 1;
+    }
+
+    .cursor-dot {
+      width: 10px;
+      height: 10px;
+      margin-left: -5px;
+      margin-top: -5px;
+      background: #93c5fd;
+      box-shadow: 0 0 14px #1d63ff, 0 0 28px #38bdf8;
+    }
+
+    .cursor-ring {
+      width: 44px;
+      height: 44px;
+      margin-left: -22px;
+      margin-top: -22px;
+      border: 1.5px solid rgba(96, 165, 250, 0.72);
+      background: radial-gradient(circle, rgba(29, 99, 255, 0.2) 0%, transparent 72%);
+      box-shadow: inset 0 0 14px rgba(29, 99, 255, 0.35), 0 0 22px rgba(29, 99, 255, 0.28);
+    }
+
+    @media (pointer: coarse) {
+      .cursor-dot,
+      .cursor-ring {
+        display: none !important;
+      }
+    }
+
+    /* ==========================================================================
+       3. LAYOUT CONTAINER & STICKY TOP NAVIGATION
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(3, 6, 14, 0.84);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+      box-shadow: inset 0 -1px 20px rgba(29, 99, 255, 0.12);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 76px;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-pulse {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--true-blue);
+      box-shadow: 0 0 12px var(--true-blue), 0 0 22px var(--cyan-glow);
+      animation: pulseDot 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.72; }
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons with True Blue Inner Glow */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 10px 22px;
+      border-radius: 999px;
+      text-decoration: none;
+      border: 1px solid var(--border-subtle);
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .btn-ghost {
+      background: rgba(13, 24, 52, 0.78);
+      color: var(--text-primary);
+      box-shadow: var(--inner-glow);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--border-strong);
+      background: rgba(29, 99, 255, 0.18);
+      box-shadow: var(--inner-glow-strong), 0 0 22px rgba(29, 99, 255, 0.28);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #1d63ff 0%, #1446c0 100%);
+      color: #ffffff;
+      border-color: rgba(147, 197, 253, 0.5);
+      box-shadow: inset 0 0 20px rgba(147, 197, 253, 0.38), 0 8px 26px -4px rgba(29, 99, 255, 0.58);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #2b70ff 0%, #1d56e0 100%);
+      box-shadow: inset 0 0 24px rgba(191, 219, 254, 0.52), 0 10px 32px -2px rgba(29, 99, 255, 0.75);
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       4. HERO SECTION (AUTO-PLAY MUTED VIDEO + ANIMATED NAME)
+       ========================================================================== */
+    .hero {
+      padding: 54px 0 42px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .featured-frame {
+      position: relative;
+      border-radius: 22px;
+      padding: 12px;
+      background: linear-gradient(145deg, rgba(13, 24, 52, 0.94), rgba(5, 10, 24, 0.98));
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--inner-glow-strong), 0 26px 64px -15px rgba(29, 99, 255, 0.38);
+    }
+
+    .video-embed-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #02040a;
+      box-shadow: inset 0 0 20px rgba(29, 99, 255, 0.25);
+    }
+
+    .video-embed-wrap iframe,
+    .video-embed-wrap > div {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .player-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background-size: cover;
+      background-position: center;
+      padding: 20px;
+      text-align: center;
+      z-index: 5;
+    }
+
+    .player-fallback::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(3, 6, 14, 0.72);
+      backdrop-filter: blur(4px);
+    }
+
+    .player-fallback > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .player-fallback.active {
+      display: flex;
+    }
+
+    .hero-video-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 6px 2px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--ice-blue);
+      background: rgba(29, 99, 255, 0.15);
+      border: 1px solid rgba(59, 130, 246, 0.38);
+      padding: 6px 14px;
+      border-radius: 999px;
+      box-shadow: var(--inner-glow);
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 10px #38bdf8;
+      animation: pulseDot 1.6s infinite;
+    }
+
+    .sound-toggle {
+      background: rgba(13, 24, 52, 0.88);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 6px 15px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--inner-glow);
+      transition: all 0.22s ease;
+    }
+
+    .sound-toggle:hover {
+      border-color: var(--ice-blue);
+      background: rgba(29, 99, 255, 0.24);
+      box-shadow: var(--inner-glow-strong);
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .role-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 15px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #93c5fd;
+      background: rgba(29, 99, 255, 0.16);
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      box-shadow: var(--inner-glow);
+      margin-bottom: 16px;
+    }
+
+    /* Continuously Animated Name */
+    .animated-name {
+      font-size: clamp(2.35rem, 4.3vw, 3.45rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 10px;
+      background: linear-gradient(
+        90deg,
+        #ffffff 0%,
+        #93c5fd 22%,
+        #1d63ff 48%,
+        #38bdf8 74%,
+        #ffffff 100%
+      );
+      background-size: 240% auto;
+      color: transparent;
+      -webkit-background-clip: text;
+      background-clip: text;
+      animation: nameFlow 4.2s linear infinite, nameGlowPulse 3.4s ease-in-out infinite;
+    }
+
+    @keyframes nameFlow {
+      0% { background-position: 0% center; }
+      100% { background-position: 240% center; }
+    }
+
+    @keyframes nameGlowPulse {
+      0%, 100% {
+        filter: drop-shadow(0 0 14px rgba(29, 99, 255, 0.35));
+      }
+      50% {
+        filter: drop-shadow(0 0 28px rgba(56, 189, 248, 0.62));
+      }
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: #cbd5e1;
+      margin-bottom: 14px;
+    }
+
+    .hero-desc {
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+      margin-bottom: 22px;
+      max-width: 50ch;
+    }
+
+    .tool-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .tool-pill {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #dbeafe;
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 14px;
+      border-radius: 10px;
+      box-shadow: var(--inner-glow);
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* ==========================================================================
+       5. INTERACTIVE CATEGORIZED PORTFOLIO SECTION
+       ========================================================================== */
+    .portfolio-section {
+      padding: 36px 0 64px;
+    }
+
+    .category-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 28px;
+      padding: 16px 20px;
+      border-radius: 20px;
+      background: rgba(8, 15, 33, 0.88);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--inner-glow);
+    }
+
+    .category-tabs {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .category-btn {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: rgba(13, 24, 52, 0.82);
+      border: 1px solid var(--border-subtle);
+      padding: 10px 20px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--inner-glow);
+      transition: all 0.25s ease;
+    }
+
+    .category-btn .count-badge {
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.18);
+      color: var(--ice-blue);
+    }
+
+    .category-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+      box-shadow: var(--inner-glow-strong);
+      transform: translateY(-1px);
+    }
+
+    .category-btn.active {
+      color: #ffffff;
+      font-weight: 600;
+      background: linear-gradient(135deg, #1d63ff 0%, #1446c0 100%);
+      border-color: rgba(147, 197, 253, 0.55);
+      box-shadow: inset 0 0 20px rgba(147, 197, 253, 0.4), 0 8px 24px -4px rgba(29, 99, 255, 0.62);
+    }
+
+    .category-btn.active .count-badge {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .category-meta {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      animation: fadeGrid 0.32s ease;
+    }
+
+    .video-grid.reels-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    @keyframes fadeGrid {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .video-card {
+      position: relative;
+      border-radius: 18px;
+      padding: 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--inner-glow);
+      transition: all 0.28s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .video-card:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-surface-elevated);
+      box-shadow: var(--inner-glow-strong), var(--outer-glow);
+      transform: translateY(-4px);
+    }
+
+    .thumb-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #02050d;
+    }
+
+    .thumb-box.vertical {
+      aspect-ratio: 9 / 16;
+    }
+
+    .thumb-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .video-card:hover .thumb-box img {
+      transform: scale(1.04);
+    }
+
+    .thumb-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(3, 6, 14, 0.08) 0%, rgba(3, 6, 14, 0.65) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .play-circle {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: rgba(29, 99, 255, 0.9);
+      border: 1px solid rgba(191, 219, 254, 0.65);
+      box-shadow: inset 0 0 14px rgba(255, 255, 255, 0.38), 0 0 24px rgba(29, 99, 255, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s ease;
+    }
+
+    .video-card:hover .play-circle {
+      transform: scale(1.1);
+    }
+
+    .play-circle svg {
+      width: 20px;
+      height: 20px;
+      fill: #ffffff;
+      margin-left: 2px;
+    }
+
+    .format-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(3, 6, 14, 0.8);
+      color: #bfdbfe;
+      border: 1px solid rgba(59, 130, 246, 0.38);
+      box-shadow: var(--inner-glow);
+      backdrop-filter: blur(6px);
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 2px 4px 4px;
+    }
+
+    .card-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .card-action {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--ice-blue);
+    }
+
+    /* ==========================================================================
+       6. SERVICES SECTION (NO PRICING)
+       ========================================================================== */
+    .section-block {
+      padding: 64px 0;
+      border-top: 1px solid rgba(59, 130, 246, 0.16);
+    }
+
+    .section-head {
+      margin-bottom: 32px;
+      max-width: 640px;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ice-blue);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: clamp(1.65rem, 3vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .service-card {
+      border-radius: 20px;
+      padding: 26px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--inner-glow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: all 0.25s ease;
+    }
+
+    .service-card:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-surface-elevated);
+      box-shadow: var(--inner-glow-strong), var(--outer-glow);
+      transform: translateY(-3px);
+    }
+
+    .service-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(29, 99, 255, 0.18);
+      border: 1px solid rgba(59, 130, 246, 0.42);
+      box-shadow: var(--inner-glow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #60a5fa;
+      margin-bottom: 14px;
+    }
+
+    .service-card h3 {
+      font-size: 1.12rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+
+    .service-card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .service-link {
+      align-self: flex-start;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ice-blue);
+      background: rgba(29, 99, 255, 0.14);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      padding: 8px 16px;
+      border-radius: 999px;
+      box-shadow: var(--inner-glow);
+      transition: all 0.2s ease;
+    }
+
+    .service-link:hover {
+      background: var(--true-blue);
+      color: #ffffff;
+      box-shadow: var(--inner-glow-strong);
+    }
+
+    /* ==========================================================================
+       7. REQUEST VIDEO SERVICE & DIRECT CONTACT SECTION
+       ========================================================================== */
+    .request-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 26px;
+      align-items: stretch;
+    }
+
+    .panel-card {
+      border-radius: 22px;
+      padding: 28px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--inner-glow);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      background: #040917;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: inset 0 0 16px rgba(29, 99, 255, 0.1);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-control:focus {
+      border-color: var(--ice-blue);
+      box-shadow: inset 0 0 18px rgba(29, 99, 255, 0.24), 0 0 0 3px rgba(29, 99, 255, 0.18);
+    }
+
+    textarea.form-control {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .direct-contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--inner-glow);
+      text-decoration: none;
+      color: var(--text-primary);
+      transition: all 0.22s ease;
+    }
+
+    .contact-item:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--inner-glow-strong);
+      transform: translateX(3px);
+    }
+
+    .contact-item-label {
+      font-size: 0.76rem;
+      color: var(--ice-blue);
+      font-weight: 500;
+      display: block;
+    }
+
+    .contact-item-value {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .copy-chip {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(29, 99, 255, 0.2);
+      color: #bfdbfe;
+      border: 1px solid rgba(59, 130, 246, 0.38);
+      box-shadow: var(--inner-glow);
+      transition: background 0.2s ease;
+    }
+
+    .copy-chip:hover {
+      background: rgba(29, 99, 255, 0.36);
+    }
+
+    /* ==========================================================================
+       8. ABOUT, SKILLS & SOCIAL PROFILES SECTION
+       ========================================================================== */
+    .about-contact-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 26px;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .skill-tag {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #dbeafe;
+      background: rgba(29, 99, 255, 0.14);
+      border: 1px solid rgba(59, 130, 246, 0.32);
+      padding: 5px 12px;
+      border-radius: 999px;
+      box-shadow: var(--inner-glow);
+    }
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .social-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 14px 10px;
+      border-radius: 14px;
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--inner-glow);
+      text-decoration: none;
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: all 0.22s ease;
+    }
+
+    .social-btn span {
+      font-size: 0.72rem;
+      font-weight: 400;
+      color: var(--ice-blue);
+    }
+
+    .social-btn:hover {
+      border-color: var(--border-strong);
+      background: rgba(29, 99, 255, 0.22);
+      box-shadow: var(--inner-glow-strong);
+      transform: translateY(-2px);
+    }
+
+    footer {
+      padding: 28px 0 40px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(59, 130, 246, 0.14);
+    }
+
+    /* ==========================================================================
+       9. VIDEO LIGHTBOX MODAL (WITH ENLARGE SUPPORT) & TOAST
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(2, 4, 10, 0.9);
+      backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 880px;
+      border-radius: 22px;
+      padding: 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--inner-glow-strong), 0 28px 70px rgba(0, 0, 0, 0.85);
+      transition: max-width 0.28s ease;
+    }
+
+    .modal-box.vertical-modal {
+      max-width: 400px;
+    }
+
+    .modal-box.enlarged {
+      max-width: 1240px;
+    }
+
+    .modal-box.vertical-modal.enlarged {
+      max-width: 520px;
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding: 0 4px;
+      flex-wrap: wrap;
+    }
+
+    .modal-title {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .modal-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .modal-player {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .modal-box.vertical-modal .modal-player {
+      aspect-ratio: 9 / 16;
+      max-height: 78vh;
+    }
+
+    .modal-player iframe,
+    .modal-player > div {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .toast-msg {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 600;
+      padding: 12px 20px;
+      border-radius: 999px;
+      background: var(--bg-surface-elevated);
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 500;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--inner-glow-strong), 0 12px 30px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       10. RESPONSIVE MEDIA QUERIES
+       ========================================================================== */
+    @media (max-width: 980px) {
+      .hero-grid,
+      .request-grid,
+      .about-contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .video-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .video-grid.reels-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .services-grid,
+      .video-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .video-grid.reels-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .social-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .btn {
+        padding: 8px 14px;
+        font-size: 0.82rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ultra-Smooth Interactive Custom Cursor -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- Sticky Top Navigation (Only Service, Request Video Service, Contact) -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-pulse"></span>
+        <span>Mohammad Rajib</span>
+      </a>
+      <nav class="nav-actions" aria-label="Primary Navigation">
+        <a href="#services" class="btn btn-ghost">Service</a>
+        <a href="#request-service" class="btn btn-primary">Request Video Service</a>
+        <a href="#contact" class="btn btn-ghost">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <!-- Left/Main: Auto-playing Muted Featured Video -->
+        <div class="featured-frame">
+          <div class="video-embed-wrap">
+            <div id="heroPlayerHost"></div>
+            <div class="player-fallback" id="heroFallback">
+              <p style="font-size: 0.9rem; color: #e2e8f0; max-width: 340px;">
+                Local preview blocked YouTube iframe autoplay. Watch directly on YouTube or deploy to Vercel for full inline autoplay.
+              </p>
+              <a href="https://youtu.be/m9F2vNeCYKg" target="_blank" rel="noopener" class="btn btn-primary">
+                Watch Featured Video ↗
+              </a>
+            </div>
+          </div>
+          <div class="hero-video-bar">
+            <span class="status-pill">
+              <span class="live-dot"></span>
+              Featured Showcase • Auto-Playing
+            </span>
+            <button type="button" class="sound-toggle" id="heroSoundBtn">
+              Sound: Muted (Click to Unmute)
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Animated Name & Bio -->
+        <div class="hero-content">
+          <div class="role-badge">Video Editor &amp; Motion Designer</div>
+          <h1 class="animated-name">Mohammad Rajib</h1>
+          <p class="hero-subtitle">High-Retention YouTube Edits, Reels &amp; Motion Design</p>
+          <p class="hero-desc">
+            Based in Bangladesh, with 1 year of hands-on experience crafting engaging visual stories, dynamic YouTube videos, and clean motion graphics for digital creators and brands.
+          </p>
+          <div class="tool-pills">
+            <span class="tool-pill">Adobe Premiere Pro</span>
+            <span class="tool-pill">Adobe After Effects</span>
+          </div>
+          <div class="hero-ctas">
+            <a href="#request-service" class="btn btn-primary">Request Video Service</a>
+            <a href="#contact" class="btn btn-ghost">Contact</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Categorized Portfolio Section -->
+    <section class="portfolio-section" id="portfolio">
+      <div class="container">
+        <div class="category-header">
+          <div class="category-tabs" role="tablist" aria-label="Video Categories">
+            <button type="button" class="category-btn active" data-category="long" role="tab" aria-selected="true">
+              Long Form Video <span class="count-badge">6</span>
+            </button>
+            <button type="button" class="category-btn" data-category="reels" role="tab" aria-selected="false">
+              Reels <span class="count-badge">9</span>
+            </button>
+            <button type="button" class="category-btn" data-category="motion" role="tab" aria-selected="false">
+              Motion <span class="count-badge">5</span>
+            </button>
+            <button type="button" class="category-btn" data-category="animation" role="tab" aria-selected="false">
+              Animation <span class="count-badge">4</span>
+            </button>
+          </div>
+          <div class="category-meta" id="categoryDescription">
+            Showing horizontal YouTube long-form edits (16:9)
+          </div>
+        </div>
+
+        <div class="video-grid" id="videoGrid"></div>
+      </div>
+    </section>
+
+    <!-- Services Section (No Pricing) -->
+    <section class="section-block" id="services">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">What I Offer</span>
+          <h2 class="section-title">Video Editing &amp; Motion Services</h2>
+          <p class="section-sub">
+            Tailored post-production built for audience retention, clean pacing, and crisp sound design across every format.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card">
+            <div>
+              <div class="service-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+                  <polygon points="10 9 15 12 10 15 10 9" fill="currentColor"></polygon>
+                </svg>
+              </div>
+              <h3>YouTube Long-Form Video Editing</h3>
+              <p>
+                Structured storytelling, dynamic pacing, custom B-roll integration, color grading, and immersive sound design engineered to keep viewers watching from intro to outro.
+              </p>
+            </div>
+            <button type="button" class="service-link" data-service="YouTube Long-Form Video Editing">
+              Request This Service →
+            </button>
+          </div>
+
+          <div class="service-card">
+            <div>
+              <div class="service-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="6" y="2" width="12" height="20" rx="3"></rect>
+                  <polygon points="10 9 15 12 10 15 10 9" fill="currentColor"></polygon>
+                </svg>
+              </div>
+              <h3>Short-Form Reels, Shorts &amp; TikTok</h3>
+              <p>
+                High-retention vertical videos featuring scroll-stopping hooks, kinetic subtitles and captions, crisp sound effects, and fast-paced visual rhythm.
+              </p>
+            </div>
+            <button type="button" class="service-link" data-service="Short-Form Reels, Shorts & TikTok">
+              Request This Service →
+            </button>
+          </div>
+
+          <div class="service-card">
+            <div>
+              <div class="service-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                  <polyline points="2 17 12 22 22 17"></polyline>
+                  <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+              </div>
+              <h3>Motion Graphics &amp; Animation</h3>
+              <p>
+                Clean, modern motion design, animated callouts, explainer visuals, and custom graphic overlays crafted in Adobe After Effects.
+              </p>
+            </div>
+            <button type="button" class="service-link" data-service="Motion Graphics & Animation">
+              Request This Service →
+            </button>
+          </div>
+
+          <div class="service-card">
+            <div>
+              <div class="service-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                  <line x1="12" y1="19" x2="12" y2="23"></line>
+                </svg>
+              </div>
+              <h3>Talking-Head &amp; Vlog Video Editing</h3>
+              <p>
+                Polished camera cuts, balanced vocal audio, subtle zoom transitions, color correction, and narrative flow for personal brands and vloggers.
+              </p>
+            </div>
+            <button type="button" class="service-link" data-service="Talking-Head & Vlog Video Editing">
+              Request This Service →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Request Video Service + Direct Contact Section -->
+    <section class="section-block" id="request-service">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Start a Project</span>
+          <h2 class="section-title">Request Video Service</h2>
+          <p class="section-sub">
+            Select the editing style you need and send your project details directly via WhatsApp or Email—or reach out using my direct contact channels on the right.
+          </p>
+        </div>
+
+        <div class="request-grid">
+          <div class="panel-card">
+            <form id="serviceRequestForm">
+              <div class="form-group">
+                <label class="form-label" for="clientName">Your Name</label>
+                <input type="text" id="clientName" class="form-control" placeholder="Enter your name" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="serviceType">Video Service Needed</label>
+                <select id="serviceType" class="form-control">
+                  <option value="YouTube Long-Form Video Editing">YouTube Long-Form Video Editing</option>
+                  <option value="Short-Form Reels, Shorts & TikTok">Short-Form Reels, Shorts &amp; TikTok</option>
+                  <option value="Motion Graphics & Animation">Motion Graphics &amp; Animation</option>
+                  <option value="Talking-Head & Vlog Video Editing">Talking-Head &amp; Vlog Video Editing</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="projectDetails">Project Details &amp; Footage Link</label>
+                <textarea id="projectDetails" class="form-control" placeholder="Tell me about your video style, target platform, or paste a Google Drive / reference link..." required></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Send Request on WhatsApp</button>
+                <button type="button" id="sendEmailBtn" class="btn btn-ghost">Send via Email</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel-card">
+            <h3 style="font-size: 1.15rem; font-weight: 600; margin-bottom: 6px;">Direct Contact</h3>
+            <p style="font-size: 0.88rem; color: var(--text-secondary);">
+              Prefer messaging directly? Reach me anytime via WhatsApp or email for fast replies.
+            </p>
+
+            <div class="direct-contact-list">
+              <a href="https://wa.me/8801410632966" target="_blank" rel="noopener" class="contact-item">
+                <div>
+                  <span class="contact-item-label">Instant Chat</span>
+                  <span class="contact-item-value">WhatsApp</span>
+                </div>
+                <span class="copy-chip">Message ↗</span>
+              </a>
+
+              <a href="mailto:itsmohammadrajib@gmail.com" class="contact-item">
+                <div>
+                  <span class="contact-item-label">Email Address</span>
+                  <span class="contact-item-value">itsmohammadrajib@gmail.com</span>
+                </div>
+                <button type="button" class="copy-chip" data-copy="itsmohammadrajib@gmail.com">Copy</button>
+              </a>
+
+              <div class="contact-item">
+                <div>
+                  <span class="contact-item-label">Location</span>
+                  <span class="contact-item-value">Bangladesh</span>
+                </div>
+                <span class="copy-chip">Available Remote</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Contact Section (No Education) -->
+    <section class="section-block" id="contact">
+      <div class="container">
+        <div class="about-contact-grid">
+          <div class="panel-card">
+            <span class="section-eyebrow">About Me</span>
+            <h2 class="section-title" style="font-size: 1.55rem;">Mohammad Rajib</h2>
+            <p style="font-size: 0.92rem; color: var(--text-secondary); margin-top: 10px;">
+              I am Mohammad Rajib, based in Bangladesh. As a dedicated Video Editor and Motion Designer with 1 year of hands-on experience, I craft engaging visual stories for digital creators and brands—specializing in high-retention short-form reels, dynamic YouTube videos, and clean motion graphics.
+            </p>
+
+            <div class="skill-tags">
+              <span class="skill-tag">Motion Graphics</span>
+              <span class="skill-tag">Color Grading</span>
+              <span class="skill-tag">Sound Design</span>
+              <span class="skill-tag">Subtitles &amp; Captions</span>
+              <span class="skill-tag">Storytelling</span>
+              <span class="skill-tag">YouTube Long-Form</span>
+              <span class="skill-tag">Reels &amp; Shorts</span>
+              <span class="skill-tag">TikTok</span>
+              <span class="skill-tag">Talking-Head</span>
+              <span class="skill-tag">Vlogs</span>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <span class="section-eyebrow">Connect</span>
+            <h2 class="section-title" style="font-size: 1.55rem;">Contact &amp; Social Profiles</h2>
+            <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 8px;">
+              For projects or work inquiries, reach me directly on <strong style="color: #fff;">WhatsApp</strong>, email <strong style="color: #fff;">itsmohammadrajib@gmail.com</strong>, or connect through my social profiles:
+            </p>
+
+            <div class="social-grid">
+              <a href="https://wa.me/8801410632966" target="_blank" rel="noopener" class="social-btn">
+                WhatsApp
+                <span>Direct Chat</span>
+              </a>
+              <a href="https://facebook.com/itsmohammadrajib" target="_blank" rel="noopener" class="social-btn">
+                Facebook
+                <span>@itsmohammadrajib</span>
+              </a>
+              <a href="https://instagram.com/itsmohammadrajib" target="_blank" rel="noopener" class="social-btn">
+                Instagram
+                <span>@itsmohammadrajib</span>
+              </a>
+              <a href="https://tiktok.com/@itsmohammadrajib" target="_blank" rel="noopener" class="social-btn">
+                TikTok
+                <span>@itsmohammadrajib</span>
+              </a>
+            </div>
+
+            <div style="margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap;">
+              <a href="https://wa.me/8801410632966" target="_blank" rel="noopener" class="btn btn-primary" style="flex: 1;">
+                WhatsApp
+              </a>
+              <a href="mailto:itsmohammadrajib@gmail.com" class="btn btn-ghost" style="flex: 1;">
+                Send Email
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; <span id="yearSpan"></span> Mohammad Rajib — Video Editor &amp; Motion Designer. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Video Lightbox Modal with Enlarge / Theater Mode -->
+  <div class="modal-backdrop" id="videoModal" aria-hidden="true">
+    <div class="modal-box" id="modalBox">
+      <div class="modal-top">
+        <span class="modal-title" id="modalTitle">Video Preview</span>
+        <div class="modal-actions">
+          <button type="button" id="enlargeModalBtn" class="btn btn-ghost" style="padding: 6px 14px; font-size: 0.78rem;">
+            Enlarge ⤢
+          </button>
+          <a href="#" target="_blank" rel="noopener" id="modalYouTubeLink" class="btn btn-ghost" style="padding: 6px 14px; font-size: 0.78rem;">
+            Open on YouTube ↗
+          </a>
+          <button type="button" id="closeModalBtn" class="btn btn-primary" style="padding: 6px 14px; font-size: 0.78rem;">
+            Close
+          </button>
+        </div>
+      </div>
+      <div class="modal-player">
+        <div id="modalPlayerHost"></div>
+        <div class="player-fallback" id="modalFallback">
+          <p style="font-size: 0.92rem; color: #e2e8f0; max-width: 360px;">
+            This video cannot play inside a local file iframe. Click below to watch it directly on YouTube.
+          </p>
+          <a href="#" target="_blank" rel="noopener" id="modalFallbackLink" class="btn btn-primary">
+            Watch on YouTube ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Toast -->
+  <div class="toast-msg" id="toastMsg" role="status" aria-live="polite"></div>
+
+  <script>
+    // Featured Hero Video ID
+    const FEATURED_VIDEO_ID = "m9F2vNeCYKg";
+    const OWNER_EMAIL = "itsmohammadrajib@gmail.com";
+    const WHATSAPP_URL = "https://wa.me/8801410632966";
+
+    // Categorized Portfolio Dataset (All 24 Videos)
+    const portfolioData = {
+      long: {
+        description: "Showing horizontal YouTube long-form edits (16:9)",
+        gridClass: "video-grid",
+        items: [
+          { id: "m9F2vNeCYKg", title: "YouTube Long-Form Edit #01", format: "16:9 • YouTube", vertical: false, url: "https://youtu.be/m9F2vNeCYKg" },
+          { id: "DvOPTq5SNQc", title: "YouTube Long-Form Edit #02", format: "16:9 • YouTube", vertical: false, url: "https://youtu.be/DvOPTq5SNQc" },
+          { id: "0GwWCuAMiZA", title: "YouTube Long-Form Edit #03", format: "16:9 • YouTube", vertical: false, url: "https://youtu.be/0GwWCuAMiZA" },
+          { id: "9oLXxB_TOKg", title: "YouTube Long-Form Edit #04", format: "16:9 • YouTube", vertical: false, url: "https://youtu.be/9oLXxB_TOKg" },
+          { id: "aL-p0BlvjSs", title: "YouTube Long-Form Edit #05", format: "16:9 • YouTube", vertical: false, url: "https://youtu.be/aL-p0BlvjSs" },
+          { id: "tTJGj3ObKqg", title: "YouTube Long-Form Edit #06", format: "16:9 • YouTube", vertical: false, url: "https://youtu.be/tTJGj3ObKqg" }
+        ]
+      },
+      reels: {
+        description: "Showing high-retention vertical Reels & Shorts (9:16)",
+        gridClass: "video-grid reels-grid",
+        items: [
+          { id: "aLmSDtYVEQ0", title: "Short-Form Reel #01", format: "9:16 • Reel", vertical: true, url: "https://youtube.com/shorts/aLmSDtYVEQ0" },
+          { id: "yi_nyoebTUI", title: "Short-Form Reel #02", format: "9:16 • Reel", vertical: true, url: "https://youtube.com/shorts/yi_nyoebTUI" },
+          { id: "rhfaEgOZfyA", title: "Short-Form Reel #03", format: "9:16 • Reel", vertical: true, url: "https://youtube.com/shorts/rhfaEgOZfyA" },
+          { id: "dQUCgrFmg8M", title: "Short-Form Reel #04", format: "9:16 • Reel", vertical: true, url: "https://youtube.com/shorts/dQUCgrFmg8M" },
+          { id: "lVkTu1zTQ4w", title: "Short-Form Reel #05", format: "9:16 • Reel", vertical: true, url: "https://youtube.com/shorts/lVkTu1zTQ4w" },
+          { id: "TZlXoHGmxMs", title: "Short-Form Reel #06", format: "9:16 • Reel", vertical: true, url: "https://youtube.com/shorts/TZlXoHGmxMs" },
+          { id: "E9LP5Za4pd4", title: "Short-Form Reel #07", format: "9:16 • Reel", vertical: true, url: "https://youtube.com/shorts/E9LP5Za4pd4" },
+          { id: "cd7O7fNRPHM", title: "Short-Form Reel #08", format: "9:16 • Reel", vertical: true, url: "https://youtube.com/shorts/cd7O7fNRPHM" },
+          { id: "0g2wBOt0-x0", title: "Short-Form Reel #09", format: "9:16 • Reel", vertical: true, url: "https://youtube.com/shorts/0g2wBOt0-x0" }
+        ]
+      },
+      motion: {
+        description: "Showing custom motion graphics & visual effects projects",
+        gridClass: "video-grid",
+        items: [
+          { id: "2BMxiCXJ3KU", title: "Motion Graphics Showcase #01", format: "9:16 • Motion", vertical: false, url: "https://youtube.com/shorts/2BMxiCXJ3KU" },
+          { id: "qnTEyAPL80Y", title: "Motion Graphics Showcase #02", format: "16:9 • Motion", vertical: false, url: "https://youtu.be/qnTEyAPL80Y" },
+          { id: "p0ES9vyKkjo", title: "Motion Graphics Showcase #03", format: "9:16 • Motion", vertical: false, url: "https://youtube.com/shorts/p0ES9vyKkjo" },
+          { id: "U8-jbrdj9EE", title: "Motion Graphics Showcase #04", format: "9:16 • Motion", vertical: false, url: "https://youtube.com/shorts/U8-jbrdj9EE?si=y3GsTMD5UC1HysH9" },
+          { id: "QlW0_jwtICA", title: "Motion Graphics Showcase #05", format: "16:9 • Motion", vertical: false, url: "https://youtu.be/QlW0_jwtICA" }
+        ]
+      },
+      animation: {
+        description: "Showing animated storytelling & keyframe animation edits",
+        gridClass: "video-grid",
+        items: [
+          { id: "JMv5zDjtQ7A", title: "Animation Project #01", format: "16:9 • Animation", vertical: false, url: "https://youtu.be/JMv5zDjtQ7A" },
+          { id: "4DSMLK1ut-k", title: "Animation Project #02", format: "16:9 • Animation", vertical: false, url: "https://youtu.be/4DSMLK1ut-k" },
+          { id: "V3wMIhoBu9A", title: "Animation Project #03", format: "16:9 • Animation", vertical: false, url: "https://youtu.be/V3wMIhoBu9A" },
+          { id: "COhLBlS03ts", title: "Animation Project #04", format: "16:9 • Animation", vertical: false, url: "https://youtu.be/COhLBlS03ts" }
+        ]
+      }
+    };
+
+    // ==========================================================================
+    // YOUTUBE EMBED HELPER (FIXES ERROR 153 WITH STRICT-ORIGIN & IFRAME API)
+    // ==========================================================================
+    let heroYTPlayer = null;
+    let modalYTPlayer = null;
+    let ytApiReady = false;
+    let isHeroMuted = true;
+
+    const heroFallback = document.getElementById("heroFallback");
+    heroFallback.style.backgroundImage = `url('https://i.ytimg.com/vi/${FEATURED_VIDEO_ID}/hqdefault.jpg')`;
+
+    function buildSafeEmbedUrl(videoId, autoplay, mute, loop) {
+      const params = new URLSearchParams({
+        autoplay: autoplay ? "1" : "0",
+        mute: mute ? "1" : "0",
+        controls: "1",
+        rel: "0",
+        modestbranding: "1",
+        playsinline: "1",
+        enablejsapi: "1"
+      });
+      if (loop) {
+        params.set("loop", "1");
+        params.set("playlist", videoId);
+      }
+      if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+        params.set("origin", window.location.origin);
+      }
+      return `https://www.youtube.com/embed/${videoId}?${params.toString()}`;
+    }
+
+    function mountIframeFallback(hostElement, videoId, autoplay, mute, loop) {
+      hostElement.innerHTML = "";
+      const iframe = document.createElement("iframe");
+      iframe.src = buildSafeEmbedUrl(videoId, autoplay, mute, loop);
+      iframe.title = "YouTube Video Player";
+      iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+      iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+      iframe.setAttribute("allowfullscreen", "");
+      hostElement.appendChild(iframe);
+      return iframe;
+    }
+
+    // Load Official YouTube IFrame API
+    (function loadYouTubeAPI() {
+      const tag = document.createElement("script");
+      tag.src = "https://www.youtube.com/iframe_api";
+      tag.onerror = () => {
+        mountIframeFallback(document.getElementById("heroPlayerHost"), FEATURED_VIDEO_ID, true, true, true);
+      };
+      document.head.appendChild(tag);
+    })();
+
+    function initHeroPlayer() {
+      const host = document.getElementById("heroPlayerHost");
+      if (window.YT && window.YT.Player) {
+        heroYTPlayer = new YT.Player("heroPlayerHost", {
+          videoId: FEATURED_VIDEO_ID,
+          playerVars: {
+            autoplay: 1,
+            mute: 1,
+            loop: 1,
+            playlist: FEATURED_VIDEO_ID,
+            controls: 1,
+            rel: 0,
+            modestbranding: 1,
+            playsinline: 1,
+            origin: window.location.protocol.startsWith("http") ? window.location.origin : undefined
+          },
+          events: {
+            onReady: (event) => {
+              const iframe = event.target.getIframe();
+              if (iframe) {
+                iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+                iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+              }
+              event.target.mute();
+              event.target.playVideo();
+            },
+            onError: () => {
+              heroFallback.classList.add("active");
+            }
+          }
+        });
+      } else {
+        mountIframeFallback(host, FEATURED_VIDEO_ID, true, true, true);
+      }
+    }
+
+    window.onYouTubeIframeAPIReady = function () {
+      ytApiReady = true;
+      initHeroPlayer();
+    };
+
+    // Fallback if YT API takes too long
+    setTimeout(() => {
+      if (!ytApiReady && !document.querySelector("#heroPlayerHost iframe")) {
+        mountIframeFallback(document.getElementById("heroPlayerHost"), FEATURED_VIDEO_ID, true, true, true);
+      }
+    }, 2500);
+
+    // Hero Sound Toggle (Seamless Mute/Unmute)
+    const heroSoundBtn = document.getElementById("heroSoundBtn");
+    heroSoundBtn.addEventListener("click", () => {
+      isHeroMuted = !isHeroMuted;
+      if (heroYTPlayer && typeof heroYTPlayer.mute === "function") {
+        if (isHeroMuted) {
+          heroYTPlayer.mute();
+        } else {
+          heroYTPlayer.unMute();
+          heroYTPlayer.playVideo();
+        }
+      } else {
+        mountIframeFallback(document.getElementById("heroPlayerHost"), FEATURED_VIDEO_ID, true, isHeroMuted, true);
+      }
+      heroSoundBtn.textContent = isHeroMuted ? "Sound: Muted (Click to Unmute)" : "Sound: On (Click to Mute)";
+    });
+
+    // ==========================================================================
+    // RENDER CATEGORY GRID
+    // ==========================================================================
+    const videoGrid = document.getElementById("videoGrid");
+    const categoryDescription = document.getElementById("categoryDescription");
+    const categoryButtons = document.querySelectorAll(".category-btn");
+
+    function renderCategory(categoryKey) {
+      const group = portfolioData[categoryKey];
+      if (!group) return;
+
+      categoryDescription.textContent = group.description;
+      videoGrid.className = group.gridClass;
+      videoGrid.innerHTML = group.items.map(item => `
+        <article class="video-card" data-id="${item.id}" data-title="${item.title}" data-vertical="${item.vertical}" data-url="${item.url}">
+          <div class="thumb-box ${item.vertical ? "vertical" : ""}">
+            <img
+              src="https://i.ytimg.com/vi/${item.id}/hqdefault.jpg"
+              alt="${item.title}"
+              loading="lazy"
+            />
+            <span class="format-tag">${item.format}</span>
+            <div class="thumb-overlay">
+              <div class="play-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+              </div>
+            </div>
+          </div>
+          <div class="card-footer">
+            <span class="card-title">${item.title}</span>
+            <span class="card-action">Watch ▶</span>
+          </div>
+        </article>
+      `).join("");
+
+      document.querySelectorAll(".video-card").forEach(card => {
+        card.addEventListener("click", () => {
+          openVideoModal(
+            card.dataset.id,
+            card.dataset.title,
+            card.dataset.vertical === "true",
+            card.dataset.url
+          );
+        });
+      });
+    }
+
+    categoryButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        categoryButtons.forEach(b => {
+          b.classList.remove("active");
+          b.setAttribute("aria-selected", "false");
+        });
+        btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
+        renderCategory(btn.dataset.category);
+      });
+    });
+
+    renderCategory("long");
+
+    // ==========================================================================
+    // VIDEO POPUP MODAL + ENLARGE / RESTORE TOGGLE
+    // ==========================================================================
+    const videoModal = document.getElementById("videoModal");
+    const modalBox = document.getElementById("modalBox");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalYouTubeLink = document.getElementById("modalYouTubeLink");
+    const modalFallback = document.getElementById("modalFallback");
+    const modalFallbackLink = document.getElementById("modalFallbackLink");
+    const enlargeModalBtn = document.getElementById("enlargeModalBtn");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+
+    function openVideoModal(videoId, title, isVertical, originalUrl) {
+      modalTitle.textContent = title;
+      modalYouTubeLink.href = originalUrl;
+      modalFallbackLink.href = originalUrl;
+      modalFallback.style.backgroundImage = `url('https://i.ytimg.com/vi/${videoId}/hqdefault.jpg')`;
+      modalFallback.classList.remove("active");
+
+      modalBox.classList.remove("enlarged");
+      enlargeModalBtn.textContent = "Enlarge ⤢";
+      modalBox.classList.toggle("vertical-modal", isVertical);
+
+      const playerContainer = document.querySelector(".modal-player");
+      const oldHost = document.getElementById("modalPlayerHost");
+      if (oldHost) oldHost.remove();
+
+      const newHost = document.createElement("div");
+      newHost.id = "modalPlayerHost";
+      playerContainer.insertBefore(newHost, modalFallback);
+
+      videoModal.classList.add("open");
+      videoModal.setAttribute("aria-hidden", "false");
+
+      if (window.YT && window.YT.Player) {
+        modalYTPlayer = new YT.Player("modalPlayerHost", {
+          videoId: videoId,
+          playerVars: {
+            autoplay: 1,
+            controls: 1,
+            rel: 0,
+            modestbranding: 1,
+            playsinline: 1,
+            origin: window.location.protocol.startsWith("http") ? window.location.origin : undefined
+          },
+          events: {
+            onReady: (event) => {
+              const iframe = event.target.getIframe();
+              if (iframe) {
+                iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+                iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+              }
+              event.target.playVideo();
+            },
+            onError: () => {
+              modalFallback.classList.add("active");
+            }
+          }
+        });
+      } else {
+        mountIframeFallback(newHost, videoId, true, false, false);
+      }
+    }
+
+    function closeVideoModal() {
+      videoModal.classList.remove("open");
+      videoModal.setAttribute("aria-hidden", "true");
+      if (modalYTPlayer && typeof modalYTPlayer.destroy === "function") {
+        modalYTPlayer.destroy();
+        modalYTPlayer = null;
+      }
+      const host = document.getElementById("modalPlayerHost");
+      if (host) host.innerHTML = "";
+    }
+
+    enlargeModalBtn.addEventListener("click", () => {
+      const isEnlarged = modalBox.classList.toggle("enlarged");
+      enlargeModalBtn.textContent = isEnlarged ? "Normal Size ⤡" : "Enlarge ⤢";
+    });
+
+    closeModalBtn.addEventListener("click", closeVideoModal);
+    videoModal.addEventListener("click", (e) => {
+      if (e.target === videoModal) closeVideoModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && videoModal.classList.contains("open")) closeVideoModal();
+    });
+
+    // ==========================================================================
+    // SERVICE SELECTION, WHATSAPP & DIRECT EMAIL SUBMISSION
+    // ==========================================================================
+    document.querySelectorAll(".service-link").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const serviceSelect = document.getElementById("serviceType");
+        serviceSelect.value = btn.dataset.service;
+        document.getElementById("request-service").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    const serviceRequestForm = document.getElementById("serviceRequestForm");
+    const sendEmailBtn = document.getElementById("sendEmailBtn");
+
+    function buildWhatsAppMessage() {
+      const name = document.getElementById("clientName").value.trim() || "Client";
+      const service = document.getElementById("serviceType").value;
+      const details = document.getElementById("projectDetails").value.trim() || "Interested in video editing services.";
+      return `Hello Mohammad Rajib,%0A%0AMy Name: ${encodeURIComponent(name)}%0AService Needed: ${encodeURIComponent(service)}%0AProject Details: ${encodeURIComponent(details)}`;
+    }
+
+    serviceRequestForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = buildWhatsAppMessage();
+      window.open(`${WHATSAPP_URL}?text=${text}`, "_blank", "noopener");
+    });
+
+    sendEmailBtn.addEventListener("click", () => {
+      const name = document.getElementById("clientName").value.trim() || "Client";
+      const service = document.getElementById("serviceType").value;
+      const details = document.getElementById("projectDetails").value.trim() || "Interested in video editing services.";
+      const subject = encodeURIComponent(`Video Editing Request — ${service} (${name})`);
+      const body = encodeURIComponent(`Hello Mohammad Rajib,\n\nMy Name: ${name}\nService Needed: ${service}\nProject Details:\n${details}`);
+      showToast(`Opening email to ${OWNER_EMAIL}...`);
+      window.location.href = `mailto:${OWNER_EMAIL}?subject=${subject}&body=${body}`;
+    });
+
+    // ==========================================================================
+    // COPY CHIP WITH FALLBACK & TOAST
+    // ==========================================================================
+    const toastMsg = document.getElementById("toastMsg");
+    let toastTimer;
+
+    function showToast(text) {
+      toastMsg.textContent = text;
+      toastMsg.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastMsg.classList.remove("show"), 2200);
+    }
+
+    function copyTextFallback(text) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast(`Copied: ${text}`);
+      } catch (err) {
+        showToast(`Email: ${text}`);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    document.querySelectorAll(".copy-chip[data-copy]").forEach(chip => {
+      chip.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const text = chip.dataset.copy;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            showToast(`Copied: ${text}`);
+          }).catch(() => copyTextFallback(text));
+        } else {
+          copyTextFallback(text);
+        }
+      });
+    });
+
+    // ==========================================================================
+    // ULTRA-SMOOTH SPRING INTERACTIVE CUSTOM CURSOR (GPU TRANSLATE3D + SCALE)
+    // ==========================================================================
+    const cursorDot = document.getElementById("cursorDot");
+    const cursorRing = document.getElementById("cursorRing");
+
+    let targetX = -100, targetY = -100;
+    let dotX = -100, dotY = -100;
+    let ringX = -100, ringY = -100;
+    let currentScale = 1, targetScale = 1;
+    let cursorVisible = false;
+
+    window.addEventListener("mousemove", (e) => {
+      targetX = e.clientX;
+      targetY = e.clientY;
+      if (!cursorVisible) {
+        dotX = targetX;
+        dotY = targetY;
+        ringX = targetX;
+        ringY = targetY;
+        cursorDot.classList.add("visible");
+        cursorRing.classList.add("visible");
+        cursorVisible = true;
+      }
+    }, { passive: true });
+
+    document.addEventListener("mouseleave", () => {
+      cursorDot.classList.remove("visible");
+      cursorRing.classList.remove("visible");
+      cursorVisible = false;
+    });
+
+    function animateSmoothCursor() {
+      // Smooth spring interpolation for dot & trailing outer ring
+      dotX += (targetX - dotX) * 0.42;
+      dotY += (targetY - dotY) * 0.42;
+      ringX += (targetX - ringX) * 0.14;
+      ringY += (targetY - ringY) * 0.14;
+      currentScale += (targetScale - currentScale) * 0.18;
+
+      cursorDot.style.transform = `translate3d(${dotX.toFixed(2)}px, ${dotY.toFixed(2)}px, 0)`;
+      cursorRing.style.transform = `translate3d(${ringX.toFixed(2)}px, ${ringY.toFixed(2)}px, 0) scale(${currentScale.toFixed(3)})`;
+
+      requestAnimationFrame(animateSmoothCursor);
+    }
+    requestAnimationFrame(animateSmoothCursor);
+
+    document.addEventListener("mouseover", (e) => {
+      if (e.target.closest("a, button, input, select, textarea, .video-card, .service-card, .contact-item")) {
+        targetScale = 1.48;
+        cursorRing.style.borderColor = "#93c5fd";
+        cursorRing.style.background = "radial-gradient(circle, rgba(29, 99, 255, 0.32) 0%, transparent 72%)";
+      }
+    });
+
+    document.addEventListener("mouseout", (e) => {
+      if (e.target.closest("a, button, input, select, textarea, .video-card, .service-card, .contact-item")) {
+        targetScale = 1;
+        cursorRing.style.borderColor = "rgba(96, 165, 250, 0.72)";
+        cursorRing.style.background = "radial-gradient(circle, rgba(29, 99, 255, 0.2) 0%, transparent 72%)";
+      }
+    });
+
+    window.addEventListener("mousedown", () => { targetScale = 0.78; });
+    window.addEventListener("mouseup", () => { targetScale = 1; });
+
+    // Footer Year
+    document.getElementById("yearSpan").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
